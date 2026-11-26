@@ -1,0 +1,1361 @@
+{
+  "info": {
+    "_postman_id": "cf555234-49a4-4b67-8888-2f03579ce3f9",
+    "name": "My Social Networks API",
+    "description": "Documentation et exemples CRUD pour l’API Express TypeScript. Toutes les routes sont préfixées par /api.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Vérifier que l’API fonctionne",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health"
+        },
+        "description": "Doit retourner status: ok."
+      }
+    },
+    {
+      "name": "Utilisateurs",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Amine\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"amine@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Amine\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"amine@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Événements",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/events"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Soirée de lancement\",\n  \"description\": \"Présentation du projet.\",\n  \"startDate\": \"2026-12-20T18:00:00.000Z\",\n  \"endDate\": \"2026-12-20T23:00:00.000Z\",\n  \"location\": \"Paris\",\n  \"coverPhoto\": \"https://example.com/event.jpg\",\n  \"visibility\": \"public\",\n  \"organizers\": [\n    \"{{userId}}\"\n  ],\n  \"participants\": [],\n  \"ticketingEnabled\": true,\n  \"shoppingListEnabled\": true,\n  \"carpoolEnabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Soirée de lancement\",\n  \"description\": \"Présentation du projet.\",\n  \"startDate\": \"2026-12-20T18:00:00.000Z\",\n  \"endDate\": \"2026-12-20T23:00:00.000Z\",\n  \"location\": \"Paris\",\n  \"coverPhoto\": \"https://example.com/event.jpg\",\n  \"visibility\": \"public\",\n  \"organizers\": [\n    \"{{userId}}\"\n  ],\n  \"participants\": [],\n  \"ticketingEnabled\": true,\n  \"shoppingListEnabled\": true,\n  \"carpoolEnabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Groupes",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/groups"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/groups"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Développeurs de Paris\",\n  \"description\": \"Un groupe pour échanger.\",\n  \"icon\": \"💻\",\n  \"coverPhoto\": \"https://example.com/group.jpg\",\n  \"type\": \"public\",\n  \"admins\": [\n    \"{{userId}}\"\n  ],\n  \"members\": [],\n  \"allowMemberPosts\": true,\n  \"allowMemberEvents\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Développeurs de Paris\",\n  \"description\": \"Un groupe pour échanger.\",\n  \"icon\": \"💻\",\n  \"coverPhoto\": \"https://example.com/group.jpg\",\n  \"type\": \"public\",\n  \"admins\": [\n    \"{{userId}}\"\n  ],\n  \"members\": [],\n  \"allowMemberPosts\": true,\n  \"allowMemberEvents\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fils de discussion",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/threads"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/threads/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/threads"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Discussion de l’événement\",\n  \"eventId\": \"{{eventId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/threads/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Discussion de l’événement\",\n  \"eventId\": \"{{eventId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/threads/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threadId\": \"{{threadId}}\",\n  \"userId\": \"{{userId}}\",\n  \"content\": \"Bonjour à tous !\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threadId\": \"{{threadId}}\",\n  \"userId\": \"{{userId}}\",\n  \"content\": \"Bonjour à tous !\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/messages/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Commentaires de messages",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/message-comments"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/message-comments/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/message-comments"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messageId\": \"{{messageId}}\",\n  \"userId\": \"{{userId}}\",\n  \"content\": \"Merci pour cette information.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/message-comments/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messageId\": \"{{messageId}}\",\n  \"userId\": \"{{userId}}\",\n  \"content\": \"Merci pour cette information.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/message-comments/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Albums",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"name\": \"Photos de la soirée\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"name\": \"Photos de la soirée\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albums/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Photos",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/photos"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/photos/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/photos"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"albumId\": \"{{albumId}}\",\n  \"userId\": \"{{userId}}\",\n  \"url\": \"https://example.com/photo.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/photos/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"albumId\": \"{{albumId}}\",\n  \"userId\": \"{{userId}}\",\n  \"url\": \"https://example.com/photo.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/photos/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Commentaires de photos",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/photo-comments"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/photo-comments/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/photo-comments"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"photoId\": \"{{photoId}}\",\n  \"userId\": \"{{userId}}\",\n  \"content\": \"Très belle photo !\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/photo-comments/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"photoId\": \"{{photoId}}\",\n  \"userId\": \"{{userId}}\",\n  \"content\": \"Très belle photo !\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/photo-comments/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sondages",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/polls"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/polls/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/polls"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"createdBy\": \"{{userId}}\",\n  \"questions\": [\n    {\n      \"text\": \"À quelle heure arriveras-tu ?\",\n      \"options\": [\n        \"18h\",\n        \"19h\",\n        \"20h\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/polls/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"createdBy\": \"{{userId}}\",\n  \"questions\": [\n    {\n      \"text\": \"À quelle heure arriveras-tu ?\",\n      \"options\": [\n        \"18h\",\n        \"19h\",\n        \"20h\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/polls/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Réponses aux sondages",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/poll-answers"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/poll-answers/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/poll-answers"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pollId\": \"{{pollId}}\",\n  \"questionId\": \"{{questionId}}\",\n  \"userId\": \"{{userId}}\",\n  \"option\": \"19h\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/poll-answers/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pollId\": \"{{pollId}}\",\n  \"questionId\": \"{{questionId}}\",\n  \"userId\": \"{{userId}}\",\n  \"option\": \"19h\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/poll-answers/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Types de billets",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ticket-types"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ticket-types/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ticket-types"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"name\": \"Entrée standard\",\n  \"price\": 15,\n  \"quantity\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ticket-types/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"name\": \"Entrée standard\",\n  \"price\": 15,\n  \"quantity\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ticket-types/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billets achetés",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketTypeId\": \"{{ticketTypeId}}\",\n  \"firstName\": \"Sarah\",\n  \"lastName\": \"Martin\",\n  \"email\": \"sarah@example.com\",\n  \"address\": \"10 rue de Paris, 75001 Paris\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketTypeId\": \"{{ticketTypeId}}\",\n  \"firstName\": \"Sarah\",\n  \"lastName\": \"Martin\",\n  \"email\": \"sarah@example.com\",\n  \"address\": \"10 rue de Paris, 75001 Paris\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tickets/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Liste des choses à apporter",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shopping-items"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shopping-items/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shopping-items"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"userId\": \"{{userId}}\",\n  \"name\": \"Boissons\",\n  \"quantity\": 5,\n  \"arrivalTime\": \"18:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shopping-items/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"userId\": \"{{userId}}\",\n  \"name\": \"Boissons\",\n  \"quantity\": 5,\n  \"arrivalTime\": \"18:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shopping-items/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Covoiturages (bonus)",
+      "item": [
+        {
+          "name": "Lister",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/carpools"
+            }
+          }
+        },
+        {
+          "name": "Lire par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/carpools/{{resourceId}}"
+            },
+            "description": "Renseigne resourceId avec l’identifiant de la ressource."
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carpools"
+            },
+            "description": "Adapte les identifiants {{...}} aux ressources déjà créées.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"userId\": \"{{userId}}\",\n  \"departurePlace\": \"Gare de Lyon, Paris\",\n  \"departureTime\": \"17:00\",\n  \"price\": 5,\n  \"availableSeats\": 3,\n  \"maxTimeDifference\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/carpools/{{resourceId}}"
+            },
+            "description": "Modifie les champs nécessaires. Le body d’exemple est à adapter.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"userId\": \"{{userId}}\",\n  \"departurePlace\": \"Gare de Lyon, Paris\",\n  \"departureTime\": \"17:00\",\n  \"price\": 5,\n  \"availableSeats\": 3,\n  \"maxTimeDifference\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/carpools/{{resourceId}}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "resourceId",
+      "value": "REMPLACER_PAR_UN_ID"
+    },
+    {
+      "key": "userId",
+      "value": "REMPLACER_PAR_ID_UTILISATEUR"
+    },
+    {
+      "key": "eventId",
+      "value": "REMPLACER_PAR_ID_EVENEMENT"
+    },
+    {
+      "key": "groupId",
+      "value": "REMPLACER_PAR_ID_GROUPE"
+    },
+    {
+      "key": "threadId",
+      "value": "REMPLACER_PAR_ID_FIL"
+    },
+    {
+      "key": "messageId",
+      "value": "REMPLACER_PAR_ID_MESSAGE"
+    },
+    {
+      "key": "albumId",
+      "value": "REMPLACER_PAR_ID_ALBUM"
+    },
+    {
+      "key": "photoId",
+      "value": "REMPLACER_PAR_ID_PHOTO"
+    },
+    {
+      "key": "pollId",
+      "value": "REMPLACER_PAR_ID_SONDAGE"
+    },
+    {
+      "key": "questionId",
+      "value": "REMPLACER_PAR_ID_QUESTION"
+    },
+    {
+      "key": "ticketTypeId",
+      "value": "REMPLACER_PAR_ID_TYPE_BILLET"
+    }
+  ]
+}
